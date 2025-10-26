@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Premiere Pad Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <button id="menu-btn" class="icon-btn" title="Menu">☰</button>
+                <h3>Premiere Pad Pro</h3>
+            </div>
+            <div class="header-right">
+                <button id="search-btn" class="icon-btn" title="Search">🔍</button>
+                <button id="sync-btn" class="icon-btn" title="Sync">🔄</button>
+                <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+            </div>
+        </div>
+
+        <!-- Search Bar (Hidden by default) -->
+        <div id="search-bar" class="search-bar hidden">
+            <input type="text" id="search-input" placeholder="Search notes...">
+            <button id="close-search" class="icon-btn">✕</button>
+        </div>
+
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <select id="note-type-filter">
+                    <option value="all">All Notes</option>
+                    <option value="project">Project Notes</option>
+                    <option value="global">Global Notes</option>
+                    <option value="todo">To-Do Lists</option>
+                    <option value="template">Templates</option>
+                </select>
+                <button id="new-note-btn" class="primary-btn">+ New</button>
+            </div>
+            
+            <div class="notes-list" id="notes-list">
+                <!-- Notes will be dynamically added here -->
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="storage-info">
+                    <span id="note-count">0 notes</span>
+                    <span id="last-saved">Auto-saved</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="main-content" class="main-content">
+            <!-- Editor Toolbar -->
+            <div class="editor-toolbar">
+                <div class="toolbar-group">
+                    <select id="font-family">
+                        <option value="Arial">Arial</option>
+                        <option value="Helvetica">Helvetica</option>
+                        <option value="Times New Roman">Times</option>
+                        <option value="Courier New">Courier</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="monospace">Monospace</option>
+                    </select>
+                    <select id="font-size">
+                        <option value="12">12px</option>
+                        <option value="14" selected>14px</option>
+                        <option value="16">16px</option>
+                        <option value="18">18px</option>
+                        <option value="20">20px</option>
+                        <option value="24">24px</option>
+                    </select>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="bold-btn" title="Bold">B</button>
+                    <button class="tool-btn" id="italic-btn" title="Italic">I</button>
+                    <button class="tool-btn" id="underline-btn" title="Underline">U</button>
+                    <button class="tool-btn" id="strike-btn" title="Strikethrough">S</button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="bullet-btn" title="Bullet List">•</button>
+                    <button class="tool-btn" id="number-btn" title="Numbered List">1.</button>
+                    <button class="tool-btn" id="checkbox-btn" title="Checkbox">☐</button>
+                    <button class="tool-btn" id="code-btn" title="Code Block">&lt;/&gt;</button>
+                </div>
+                
+                <div class="toolbar-group">
+                    <input type="color" id="text-color" title="Text Color" value="#000000">
+                    <input type="color" id="bg-color" title="Highlight Color" value="#ffff00">
+                </div>
+                
+                <div class="toolbar-group">
+                    <button class="tool-btn" id="link-btn" title="Insert Link">🔗</button>
+                    <button class="tool-btn" id="image-btn" title="Insert Image">🖼️</button>
+                    <button class="tool-btn" id="timestamp-btn" title="Insert Timestamp">⏰</button>
+                    <button class="tool-btn" id="marker-btn" title="Add Marker">🚩</button>
+                </div>
+            </div>
+
+            <!-- Note Title -->
+            <div class="note-header">
+                <input type="text" id="note-title" placeholder="Note Title..." class="note-title">
+                <div class="note-meta">
+                    <select id="note-category">
+                        <option value="general">General</option>
+                        <option value="editing">Editing Notes</option>
+                        <option value="color">Color Grading</option>
+                        <option value="audio">Audio Notes</option>
+                        <option value="vfx">VFX Notes</option>
+                        <option value="client">Client Feedback</option>
+                        <option value="todo">To-Do</option>
+                        <option value="ideas">Ideas</option>
+                    </select>
+                    <input type="text" id="note-tags" placeholder="Tags (comma separated)">
+                </div>
+            </div>
+
+            <!-- Text Editor -->
+            <div id="editor-container" class="editor-container">
+                <div id="text-editor" contenteditable="true" class="text-editor" placeholder="Start typing your note..."></div>
+            </div>
+
+            <!-- Bottom Toolbar -->
+            <div class="bottom-toolbar">
+                <div class="toolbar-left">
+                    <span id="word-count">0 words</span>
+                    <span id="char-count">0 characters</span>
+                    <span id="line-count">0 lines</span>
+                </div>
+                <div class="toolbar-right">
+                    <button id="export-btn" class="tool-btn">Export</button>
+                    <button id="print-btn" class="tool-btn">Print</button>
+                    <button id="delete-btn" class="tool-btn danger">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Action Menu -->
+        <div id="float-menu" class="float-menu hidden">
+            <button class="float-btn" id="quick-note">Quick Note</button>
+            <button class="float-btn" id="voice-note">Voice Note</button>
+            <button class="float-btn" id="screenshot">Screenshot</button>
+            <button class="float-btn" id="template">From Template</button>
+        </div>
+
+        <!-- Quick Note Modal -->
+        <div id="quick-note-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Quick Note</h3>
+                <textarea id="quick-note-text" placeholder="Type your quick note..."></textarea>
+                <div class="modal-buttons">
+                    <button id="save-quick-note" class="primary-btn">Save</button>
+                    <button id="cancel-quick-note" class="secondary-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>Settings</h3>
+                <div class="settings-group">
+                    <label>
+                        <input type="checkbox" id="auto-save" checked>
+                        Auto-save notes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="sync-project" checked>
+                        Sync with project
+                    </label>
+                    <label>
+                        <input type="checkbox" id="show-timestamps" checked>
+                        Show timestamps
+                    </label>
+                    <label>
+                        <input type="checkbox" id="dark-mode">
+                        Dark mode
+                    </label>
+                </div>
+                <div class="settings-group">
+                    <label>Auto-save interval (seconds):</label>
+                    <input type="number" id="save-interval" value="30" min="10" max="300">
+                </div>
+                <div class="settings-group">
+                    <label>Default note type:</label>
+                    <select id="default-note-type">
+                        <option value="project">Project Note</option>
+                        <option value="global">Global Note</option>
+                    </select>
+                </div>
+                <div class="modal-buttons">
+                    <button id="save-settings" class="primary-btn">Save</button>
+                    <button id="export-all" class="secondary-btn">Export All</button>
+                    <button id="import-notes" class="secondary-btn">Import</button>
+                    <button id="clear-all" class="danger-btn">Clear All</button>
+                    <button id="close-settings" class="secondary-btn">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span id="status-message">Ready</span>
+            <span id="project-name">No Project</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/CSInterface.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
